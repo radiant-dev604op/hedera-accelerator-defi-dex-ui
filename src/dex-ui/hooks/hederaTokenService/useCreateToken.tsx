@@ -9,6 +9,7 @@ export interface UseCreateTokenParams {
   symbol: string;
   initialSupply: number;
   decimals: number;
+  supplyKey: string;
   treasuryAccountId: string;
 }
 
