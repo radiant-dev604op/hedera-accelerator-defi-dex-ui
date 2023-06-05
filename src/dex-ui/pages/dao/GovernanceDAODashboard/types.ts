@@ -1,11 +1,5 @@
-import { GovernanceDAODetails } from "@dex-ui/services";
+import { GovernanceDAODetails, Member } from "@services";
 import { TokenBalance } from "@hooks";
-
-export interface Member {
-  name: string;
-  logo: string;
-  accountId: string;
-}
 
 export type GovernanceDAODetailsContext = {
   dao: GovernanceDAODetails;

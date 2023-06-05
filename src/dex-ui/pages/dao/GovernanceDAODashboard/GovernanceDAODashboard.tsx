@@ -1,8 +1,7 @@
 import { Outlet, useParams } from "react-router-dom";
-import { GovernanceDAODetails } from "@dex-ui/services";
-import { TokenBalance, useAccountTokenBalances, useDAOs } from "@dex-ui/hooks";
+import { GovernanceDAODetails, Member } from "@services";
+import { TokenBalance, useAccountTokenBalances, useDAOs } from "@hooks";
 import { isNil, isNotNil } from "ramda";
-import { Member } from "../MultiSigDAODashboard/types";
 import { DAODashboard } from "../DAODashboard";
 
 export function GovernanceDAODashboard() {
