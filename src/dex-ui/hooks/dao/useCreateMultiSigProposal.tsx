@@ -11,6 +11,8 @@ interface UseCreateMultiSigProposalParams {
   amount: number;
   decimals: number;
   multiSigDAOContractId: string;
+  title: string;
+  description: string;
   safeId: string;
 }
 
@@ -26,7 +28,7 @@ export function useCreateMultiSigProposal(handleOnSuccess: HandleOnSuccess) {
     DAOMutations.CreateMultiSigProposal
   >(
     async (params: UseCreateMultiSigProposalParams) => {
-      const { tokenId, safeId, receiverId, amount, decimals, multiSigDAOContractId } = params;
+      const { tokenId, safeId, receiverId, amount, decimals, multiSigDAOContractId, title, description } = params;
       return DexService.sendProposeTransferTransaction({
         tokenId,
         receiverId,
@@ -34,6 +36,8 @@ export function useCreateMultiSigProposal(handleOnSuccess: HandleOnSuccess) {
         decimals,
         multiSigDAOContractId,
         safeId,
+        title,
+        description,
         signer,
       });
     },
