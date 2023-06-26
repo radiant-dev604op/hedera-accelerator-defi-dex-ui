@@ -6,7 +6,7 @@ import { useDexContext } from "@hooks";
 
 export function DAOContractUpgradeReviewForm() {
   const { getValues } = useFormContext<CreateDAOContractUpgradeForm>();
-  const { title, description, linkToDiscussion, newProxyAddress, oldProxyAddress } = getValues();
+  const { title, description, linkToDiscussion, newImplementationAddress, oldProxyAddress } = getValues();
   const { wallet } = useDexContext(({ wallet }) => ({ wallet }));
   const walletId = wallet.savedPairingData?.accountIds[0] ?? "";
 
@@ -31,7 +31,7 @@ export function DAOContractUpgradeReviewForm() {
       </Flex>
       <Divider />
       <Flex direction="column" gap="2">
-        <Text textStyle="p small medium">Description</Text>
+        <Text textStyle="p small medium">Link to Discussion</Text>
         <Text textStyle="p small regular" color={Color.Neutral._700}>
           {linkToDiscussion}
         </Text>
@@ -40,7 +40,7 @@ export function DAOContractUpgradeReviewForm() {
       <Flex direction="column" gap="2">
         <Text textStyle="p small medium">New Implementation Address</Text>
         <Text textStyle="p small regular" color={Color.Neutral._700}>
-          {newProxyAddress}
+          {newImplementationAddress}
         </Text>
       </Flex>
       <Divider />
