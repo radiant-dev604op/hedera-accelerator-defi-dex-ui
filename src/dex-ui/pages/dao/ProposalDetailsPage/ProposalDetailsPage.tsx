@@ -75,6 +75,8 @@ export function ProposalDetailsPage() {
       daoType,
       threshold,
       ownerIds,
+      author,
+      title,
     } = proposalDetails;
 
     const isMultiSigProposal = daoType === DAOType.MultiSig;
@@ -87,7 +89,7 @@ export function ProposalDetailsPage() {
       <Grid layerStyle="proposal-details__page" templateColumns="repeat(4, 1fr)">
         <GridItem colSpan={3}>
           <Flex direction="column" gap="8">
-            <ProposalDetailsHeader daoAccountId={daoAccountId} title={type} />
+            <ProposalDetailsHeader daoAccountId={daoAccountId} title={title} daoType={daoType} author={author} />
             <ProposalDetailsStepper
               status={proposalStatus}
               isThresholdReached={isThresholdReached}
@@ -100,6 +102,7 @@ export function ProposalDetailsPage() {
               receiver={receiver}
               tokenId={token?.data.token_id ?? "-"}
               tokenSymbol={token?.data.symbol ?? "-"}
+              tokenDecimals={+(token?.data.decimals ?? 0)}
               event={event}
               type={type}
               approvers={approvers}
