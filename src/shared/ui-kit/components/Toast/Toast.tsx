@@ -1,22 +1,11 @@
 import { IconButton, Flex, Link } from "@chakra-ui/react";
-import { ToastErrorIcon, ToastSuccessIcon, ToastInfoIcon, XIcon } from "../Icons";
+import { Text } from "../Text";
+import { XIcon } from "../Icons";
 import { Color } from "../../themes";
 import { ToastContentProps as ToastifyProps } from "react-toastify";
 import { ExternalLinkIcon } from "@chakra-ui/icons";
 import { createHashScanTransactionLink } from "@dex/utils";
-import { Text } from "../Text";
-
-enum ToastType {
-  Success = "success",
-  Error = "error",
-  Info = "info",
-}
-
-const ToastIcon = {
-  [ToastType.Success]: <ToastSuccessIcon boxSize="8" />,
-  [ToastType.Error]: <ToastErrorIcon boxSize="8" />,
-  [ToastType.Info]: <ToastInfoIcon boxSize="8" />,
-};
+import { ToastIcon, ToastType } from "./types";
 
 interface ToastProps extends Omit<ToastifyProps, "toastProps"> {
   message: string;
